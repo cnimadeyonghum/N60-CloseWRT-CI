@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT
+# 磊科 N60（netcore,n60）单机型精简云编译
+
+#CI项目
+name: N60-LEAN
+
+#CI计划
+on:
+  #手动编译
+  workflow_dispatch:
+    inputs:
+      PACKAGE:
+        description: '临时追加的插件配置行，多个请用\n符号隔开。'
+        required: false
+        type: string
+  #推送即编译，只跟随本机型的配置变化
+  push:
+    branches:
+      - main
+    paths:
+      - 'Config/N60.txt'
+      - 'Config/PRIVATE.txt'
+      - 'Config/GENERAL.txt'
+      - 'Scripts/**'
+      - '.github/workflows/N60.yml'
+
+env:
+  GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
+
+#CI权限
+permissions: write-all
+
+#同一时间只跑一个，避免缓存互相覆盖
+concurrency:
+  group: n60-lean
+  cancel-in-progress: false
+
+#CI任务
+jobs:
+  build:
+    name: N60-LEAN
+    #调用公用编译核心WRT-CORE.yml
+    uses: ./.github/workflows/WRT-CORE.yml
+    with:
+      #编译配置
+      WRT_CONFIG: N60
+      #默认主题
+      WRT_THEME: vantage
+      #默认主机名
+      WRT_NAME: N60
+      #默认WIFI名称（实际为 N60-2.4G / N60-5G）
+      WRT_SSID: N60
+      #默认WIFI密码
+      WRT_WORD: '12345678'
+      #默认地址
+      WRT_IP: 192.168.10.1
+      #默认密码，仅作提示，修改无用
+      WRT_PW: 无
+      #源码链接
+      WRT_REPO: https://github.com/chasey-dev/immortalwrt-mt798x-rebase.git
+      #源码分支
+      WRT_BRANCH: '25.12'
+      #源码名称
+      WRT_SOURCE: chasey-dev/immortalwrt-mt798x-rebase
+      #插件调整
+      WRT_PACKAGE: ${{ inputs.PACKAGE }}
+      #仅输出配置文件，不编译固件
+      WRT_TEST: true
