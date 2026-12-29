@@ -1,0 +1,19 @@
+#本文件在 GENERAL.txt 之后追加，因此这里的开关优先级最高
+#用途：在官方通用配置基础上，按磊科 N60 的 256M 内存/128M 闪存做减法
+
+#===== 关掉吃内存的大件 =====
+#homeproxy/sing-box：常驻几十兆内存，本机不需要
+CONFIG_PACKAGE_luci-app-homeproxy=n
+#samba4：smbd 常驻，家里没接硬盘就纯浪费
+CONFIG_PACKAGE_luci-app-samba4=n
+#磁盘管理、natmap、游戏加速、网络唤醒：N60 上用处不大
+CONFIG_PACKAGE_luci-app-diskmanager=n
+CONFIG_PACKAGE_luci-app-natmapt=n
+CONFIG_PACKAGE_luci-app-gecoosac=n
+CONFIG_PACKAGE_luci-app-wolultra=n
+
+#===== 顺手补的轻量件 =====
+#网页终端，方便看 dmesg 里 mt_wifi 的加载情况
+CONFIG_PACKAGE_luci-app-ttyd=y
+#CPU 频率/温度、实时负载
+CONFIG_PACKAGE_luci-app-cpufreq=y
