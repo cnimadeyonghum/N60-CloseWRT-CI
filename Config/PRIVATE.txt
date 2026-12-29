@@ -24,9 +24,9 @@ CONFIG_PACKAGE_kmod-mediatek_hnat=y
 CONFIG_PACKAGE_luci-app-turboacc-mtk=y
 
 #===== 关掉吃内存的大件 =====
-#homeproxy/sing-box：常驼几十兆内存，本机不需要
+#homeproxy/sing-box：常驻几十兆内存，本机不需要
 CONFIG_PACKAGE_luci-app-homeproxy=n
-#samba4：smbd 常驼，家里没接硬盘就纯浪费
+#samba4：smbd 常驻，家里没接硬盘就纯浪费
 CONFIG_PACKAGE_luci-app-samba4=n
 #磁盘管理、natmap、游戏加速、网络唤醒：N60 上用处不大
 CONFIG_PACKAGE_luci-app-diskmanager=n

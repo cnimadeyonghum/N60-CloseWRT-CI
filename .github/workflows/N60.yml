@@ -65,4 +65,4 @@ jobs:
       #插件调整
       WRT_PACKAGE: ${{ inputs.PACKAGE }}
       #仅输出配置文件，不编译固件
-      WRT_TEST: true
+      WRT_TEST: false
