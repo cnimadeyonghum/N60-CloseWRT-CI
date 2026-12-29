@@ -1,10 +1,32 @@
 #本文件在 GENERAL.txt 之后追加，因此这里的开关优先级最高
 #用途：在官方通用配置基础上，按磊科 N60 的 256M 内存/128M 闪存做减法
 
+#===== 闭源无线：按源码 defconfig 把关键项钉死 =====
+#N60 是 MT7986A + MT7976，SKU 为 AX6000；写死可避免被默认值或后续改动带跑
+CONFIG_MTK_WIFI_SKU_TYPE="AX6000"
+CONFIG_MTK_WIFI_ADIE_TYPE="mt7976"
+#驱动与固件版本跟随源码 defconfig（7673 驱动 + 20260601 固件）
+CONFIG_MTK_MT_WIFI_DRIVER_VERSION_7673=y
+CONFIG_MTK_MT_WIFI_MT7986_20260601=y
+CONFIG_MTK_MT_WIFI_FIRMWARE_PATH_MT7986="mt7986-fw-20260601"
+#从 flash 的 Factory 分区读校准数据
+CONFIG_MTK_FIRST_IF_EEPROM_FLASH=y
+CONFIG_MTK_RT_FIRST_CARD_EEPROM="flash"
+CONFIG_MTK_RTMP_FLASH_SUPPORT=y
+#无线必需的软件包
+CONFIG_PACKAGE_kmod-mt_wifi=y
+CONFIG_PACKAGE_kmod-warp=y
+CONFIG_PACKAGE_wifi-dats=y
+CONFIG_PACKAGE_mtwifi-cfg=y
+CONFIG_PACKAGE_luci-app-mtwifi-cfg=y
+#硬件加速
+CONFIG_PACKAGE_kmod-mediatek_hnat=y
+CONFIG_PACKAGE_luci-app-turboacc-mtk=y
+
 #===== 关掉吃内存的大件 =====
-#homeproxy/sing-box：常驻几十兆内存，本机不需要
+#homeproxy/sing-box：常驼几十兆内存，本机不需要
 CONFIG_PACKAGE_luci-app-homeproxy=n
-#samba4：smbd 常驻，家里没接硬盘就纯浪费
+#samba4：smbd 常驼，家里没接硬盘就纯浪费
 CONFIG_PACKAGE_luci-app-samba4=n
 #磁盘管理、natmap、游戏加速、网络唤醒：N60 上用处不大
 CONFIG_PACKAGE_luci-app-diskmanager=n
